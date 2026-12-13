@@ -1,0 +1,88 @@
+{
+  "name": "exampress",
+  "displayName": "Exam Paper Maker & Quiz Builder · ExamPress",
+  "displayNameShort": "Exam Paper Maker · ExamPress",
+  "displayNameZh": "试卷排版与题库组卷 · ExamPress",
+  "displayNameMiniZh": "试卷排版·ExamPress",
+  "description": "Exam paper maker and quiz builder: pick questions from your own bank by topic and difficulty, lay them out as an A3 two-column Word paper with binding line and page numbers, plus answer page and blueprint table. Runs on your computer.",
+  "descriptionZh": "试卷排版与题库组卷：从自己的题库按知识点和难度选题，一键出试卷，排成 A3 双栏、带密封线和页码的 Word 试卷，并生成答案页和双向细目表；题库在本机读取，组卷排版不经过模型。",
+  "capabilities": [
+    "Pick questions from your own Word or Excel bank by topic, type and difficulty mix",
+    "Check question counts and the total score, and say what is missing when the bank falls short",
+    "Lay out an A3 two-column Word paper with binding line and page X of Y",
+    "Generate a matching answer page and the paper's blueprint table (xlsx)",
+    "Banks are read and papers made on your computer; only optional tagging sends questions to your model"
+  ],
+  "capabilitiesZh": [
+    "按知识点、题型和难度配比，从自己的 Word 或 Excel 题库里选题",
+    "自动核对题量和总分，题库凑不齐时说明差几道题、差多少分",
+    "排成带密封线、“第 X 页 共 Y 页”的 A3 两栏 Word 试卷",
+    "按题号生成对应的答案页，并输出这份卷子的双向细目表（xlsx）",
+    "题库在本机读取、试卷在本机生成；只有补标注时才把缺标注的题交给你正在用的模型"
+  ],
+  "keywords": [
+    "试卷排版",
+    "题库组卷",
+    "组卷",
+    "出试卷",
+    "试卷模板",
+    "word试卷",
+    "exam paper maker",
+    "quiz builder",
+    "exam",
+    "exam paper",
+    "test paper",
+    "quiz",
+    "worksheet",
+    "teacher",
+    "question bank",
+    "word",
+    "docx",
+    "a3 layout",
+    "deepseek",
+    "mcp",
+    "exampress",
+    "试卷",
+    "出卷",
+    "答案页",
+    "双向细目表",
+    "组卷网"
+  ],
+  "coreTerms": [
+    "exam"
+  ],
+  "githubTopics": [
+    "exam",
+    "exam-paper",
+    "test-generator",
+    "quiz",
+    "teacher",
+    "education",
+    "question-bank",
+    "worksheet",
+    "word",
+    "docx",
+    "k12",
+    "ooxml",
+    "productivity",
+    "dsh-plugin",
+    "deepseek",
+    "mcp",
+    "mcp-server",
+    "ai-agent",
+    "claude-code",
+    "cursor"
+  ],
+  "author": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com",
+    "url": "https://zhiyuanv.com"
+  },
+  "homepage": "https://zhiyuanv.com/exampress.html",
+  "repository": "https://github.com/zhiyuanvision-lang/exam-paper-quiz-builder-exampress",
+  "packageNames": {
+    "harness": "dsh-exam-paper-quiz-builder-exampress",
+    "mcp": "exam-paper-quiz-builder-exampress-mcp"
+  },
+  "category": "productivity"
+}

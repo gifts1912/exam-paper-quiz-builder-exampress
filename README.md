@@ -1,2 +1,120 @@
-# exam-paper-quiz-builder-exampress
+# Exam Paper Maker & Quiz Builder · ExamPress
+
 Exam paper maker and quiz builder: pick questions from your own bank by topic and difficulty, lay them out as an A3 two-column Word paper with binding line and page numbers, plus answer page and blueprint table. Runs on your computer.
+
+## Features
+
+- Pick questions from your own Word or Excel bank by topic, type and difficulty mix
+- Check question counts and the total score, and say what is missing when the bank falls short
+- Lay out an A3 two-column Word paper with binding line and page X of Y
+- Generate a matching answer page and the paper's blueprint table (xlsx)
+- Banks are read and papers made on your computer; only optional tagging sends questions to your model
+
+# ExamPress：试卷排版与题库组卷
+
+> 用老师自己的题库出卷：读 Word / Excel 题库，按题型、题量、分值、知识点和难度选题，排成 A3 横向两栏、带密封线和
+> “第 X 页 共 Y 页”的 Word 试卷，同时生成按题号对齐的答案和这份卷子实际的双向细目表。选题和排版是确定的本机计算，不经过模型。
+
+## 解决什么问题
+
+老师出一份单元卷或期中卷，最费时间的不是挑题，而是排版：A3 两栏、左侧密封线（学校/班级/姓名/考号）、每栏页码、
+题号从头连续、大题标题写清“共 N 小题，每小题 M 分”、答案另起一份并和题号对齐，还常要交一张双向细目表。
+ExamPress 把这些一次做完，并在写完后回读核对。
+
+| 步骤 | 做法 |
+| --- | --- |
+| 读题库 | Word：题号“1．/1./1、”开头、放在“一、选择题（每小题 3 分）”这类标题下；题后可带【答案】【解析】【知识点】【难度】【分值】【题型】【认知层级】，或在文末“参考答案”里用段落 / 题号答案表格集中给答案。Word 公式（OMML）、MathType 对象和图片连同关系文件一起搬进试卷。Excel / CSV：每行一题，表头含“题干”（GBK 编码的 CSV 也能读）；xlsx 只读名为“题库”的表，没有就读第一张，其余的表会在读题库结果里点名；表中间重复的表头和“备注：…”这类说明行跳过 |
+| 选题 | 配比 = 各大题的题型 × 题量 × 分值，可加总分、目标难度（得分率 P，越大越容易）及允许偏差、易/中/难分值占比、知识点和认知层级的分值范围、必选 / 排除的题。用带随机种子的局部搜索找满足全部要求的一组，同一个种子结果相同；只换了数字的同类题（如“4 的倒数”“9 的倒数”）能避开就不同时选 |
+| 凑不齐 | 不出卷，逐条说明差多少：哪类题差几道、哪个知识点最多只能凑出几分、总分多或少几分、难度偏了多少；`force` 时按最接近的一组照样排 |
+| 排版 | A3 横向两栏；密封线是页眉里锚定的竖排文本框（正面左侧带填写栏，反面右侧只有线，奇偶页不同页眉 + 对称页边距），也可只放第一页或不要；页脚每栏“第 X 页 共 Y 页”（PAGE / NUMPAGES 域，左栏 2×PAGE−1、右栏 2×PAGE），也可每面一个；标题、考试时间、注意事项、得分栏 |
+| 答案 | A4，选择题答案排成题号 / 答案表，其余按“N．（S 分）”列答案和【解析】，题号与试卷一致 |
+| 细目表 | `<标题>-双向细目表.xlsx`：知识点 × 认知层级（没标层级时用易 / 中 / 难）的题号和分值、逐题明细、汇总 |
+| 回读核对 | 写出后从磁盘读回：纸张和方向、栏数、题号 1..N 连续、大题分值合计 = 满分、公式图片数量、每个关系指向的部件都在、密封线和页码域都在、答案题数、细目表行数和合计 |
+
+配比里写了知识点要求时，没有知识点的题不选（必选题除外）。
+
+插件自己的工具和命令默认只回统计和题号；要看题目列表时（`includeQuestions` / `read --questions`）题干里的手机号、身份证号、邮箱会遮掉。
+宿主里的模型如果自己去读题库文件，读到什么不在插件控制之内；技能里要求它不这样做。
+
+题库没标知识点或难度时，可以让模型补标：插件只把缺标注的题（遮掉手机号、身份证号、邮箱）交给你正在用的模型，
+模型每条标注都要逐字引用题干，插件核对引用确实在题里才收下，存到题库旁边的 `<题库名>.exampress-tags.json`，题库文件本身不改；
+细目表里这些题标“模型补标，需人工复核”。
+
+## 用法
+
+| 入口 | 怎么用 |
+| --- | --- |
+| 命令行 | `exampress read 题库.docx [--questions] [--json]`；`exampress build 题库.docx --blueprint 配比.json --title "期中测试" [--subtitle 七年级数学] [--subject 数学] [--minutes 90] [--seal every\|first\|none] [--page-numbers column\|sheet] [--seed N] [--out-dir D] [--force] [--no-write] [--json]`（没满足配比时退出码 1，输入有误 2，试用结束 3）；`exampress tag-prepare 题库.docx [--offset N] [--all]`、`exampress tag-apply 题库.docx --tags 标注.json`；`exampress demo` 写出示例题库和配比 |
+| MCP 工具 | `exampress_read_bank`（默认不回题干）、`exampress_build_paper`、`exampress_prepare_tags`、`exampress_apply_tags`、`exampress_open_page` |
+| 本机页面 | 打开题库 → 看统计和缺标注提醒 → 填配比 → 组卷并排版 → 看核对结果 → 下载试卷 / 答案 / 细目表；`?demo=1` 用随包示例题库（虚构题目）组一份卷；`?file=` 打开本机题库时三份文件写在题库旁边 |
+| DeepSeek Harness | 技能 `exampress`（调用随包命令行）、右侧栏标签页（在 .docx / .xlsx / .csv 题库上打开）、`/exampress` 指令（读题库统计） |
+
+配比文件示例：
+
+```json
+{
+  "sections": [
+    { "type": "选择题", "count": 10, "score": 3 },
+    { "type": "填空题", "count": 6, "score": 3 },
+    { "type": "解答题", "count": 6, "scores": [8, 8, 8, 8, 10, 10] }
+  ],
+  "totalScore": 100,
+  "difficulty": { "target": 0.7, "tolerance": 0.08 },
+  "topics": [{ "name": "有理数", "minScore": 12 }]
+}
+```
+
+“选择题”也匹配题库里的“单项选择题”“单选题”；解答类（计算题、作文……）题库里有同名题型时只用同名的。
+
+## 不做什么
+
+不带题库、真题、字体或学校模板；不联网找题；不做机器阅卷和答题卡（答题卡要适配各校阅卷系统，放到第二版）。
+难度是按题库里标的得分率估算的，不代表真实考试结果；打印前请在 Word 或 WPS 里看一遍版面。
+每栏一个页码用的是 Word 的嵌套域，LibreOffice 和一些预览器不会计算，会显示成“第 11 页 共 22 页”这样的数字；
+要在这些软件里看或打印，选每面一个页码（`--page-numbers sheet`）。
+
+## 目录
+
+| 部分 | 文件 |
+| --- | --- |
+| 核心 | `src/core/`：`bank-docx.ts`、`bank-table.ts`、`bank.ts`（读题库）、`select.ts`（选题和差额）、`paper.ts` + `ooxml.ts` + `paragraph.ts`（试卷和答案）、`report.ts` + `xlsx.ts`（细目表）、`verify.ts`（回读核对）、`tagging.ts`（补标注往返）、`demo.ts`（示例题库）、`xml.ts`、`zip.ts` |
+| 读写文件 | `src/work.ts`：读题库、写三份文件并回读、标注表、试用门禁 |
+| 宿主入口 | `src/cli.ts`、`src/mcp.ts`、`src/server.ts` + `web/`、`packages/harness/`（DeepSeek Harness 插件） |
+| 账号、安装、发布 | `src/account.ts`、`src/install.ts`、`release.config.mjs`、`plugin.json`，全部来自云帆共享包 |
+| 测试 | `test/`：样例题库由 `test/samples.ts` 和 `src/core/demo.ts` 现场生成（虚构题目）；`test/platform/` 是真宿主、真模型用例 |
+
+依赖：fflate 0.8.4（MIT），以及共享的 @modelcontextprotocol/sdk、zod；随包的第三方许可证在 `dist/bin/THIRD_PARTY_NOTICES.txt`。
+设计取舍、竞品和资料来源见 [`brief.md`](brief.md)。
+
+## 命令
+
+```sh
+npm install
+npm run build          # 宿主清单 → 打包程序、页面和 DeepSeek Harness 插件 → 组装各宿主的包（dist/）
+npm run check          # 类型检查 + 全部测试 + 宿主清单核对 + 产物核对
+node scripts/pack-harness.mjs   # 把 DeepSeek Harness 插件打成 dist/release/*.tgz（统一测试平台安装用）
+```
+
+## Install
+
+### DeepSeek Harness
+
+```bash
+dsh plugin --profile web add dsh-exam-paper-quiz-builder-exampress
+```
+
+### Claude Code, Codex and Cursor
+
+```bash
+npx -y exam-paper-quiz-builder-exampress-mcp@latest install
+```
+
+The same program also runs as `exampress mcp` after install. Files stay on this computer.
+
+## Example
+
+Open the product page for a worked example and the current version: https://zhiyuanv.com/exampress.html
+
+```bash
+exampress --help
+```

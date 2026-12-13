@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zhiyuanvision-lang/exampress-exam",
+  "title": "Exam Paper Maker & Quiz Builder · ExamPress",
+  "description": "Exam paper maker and quiz builder: pick questions from your own bank by topic and difficulty,.",
+  "version": "0.1.0",
+  "websiteUrl": "https://zhiyuanv.com/exampress.html",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/zhiyuanvision-lang/exam-paper-quiz-builder-exampress/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/zhiyuanvision-lang/exam-paper-quiz-builder-exampress",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "exam-paper-quiz-builder-exampress-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}
