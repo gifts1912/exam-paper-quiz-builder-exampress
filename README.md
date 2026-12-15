@@ -44,9 +44,9 @@ ExamPress 把这些一次做完，并在写完后回读核对。
 
 | 入口 | 怎么用 |
 | --- | --- |
-| 命令行 | `exampress read 题库.docx [--questions] [--json]`；`exampress build 题库.docx --blueprint 配比.json --title "期中测试" [--subtitle 七年级数学] [--subject 数学] [--minutes 90] [--seal every\|first\|none] [--page-numbers column\|sheet] [--seed N] [--out-dir D] [--force] [--no-write] [--json]`（没满足配比时退出码 1，输入有误 2，试用结束 3）；`exampress tag-prepare 题库.docx [--offset N] [--all]`、`exampress tag-apply 题库.docx --tags 标注.json`；`exampress demo` 写出示例题库和配比 |
+| 命令行 | `exampress read 题库.docx [--questions] [--json]`；`exampress build 题库.docx --blueprint 配比.json --title "期中测试" [--subtitle 七年级数学] [--subject 数学] [--minutes 90] [--seal every\|first\|none] [--page-numbers column\|sheet] [--seed N] [--out-dir D] [--force] [--no-write] [--json]`（没满足配比时退出码 1，输入有误 2，需要 Pro 3）；`exampress tag-prepare 题库.docx [--offset N] [--all]`、`exampress tag-apply 题库.docx --tags 标注.json`；`exampress demo` 写出示例题库和配比 |
 | MCP 工具 | `exampress_read_bank`（默认不回题干）、`exampress_build_paper`、`exampress_prepare_tags`、`exampress_apply_tags`、`exampress_open_page` |
-| 本机页面 | 打开题库 → 看统计和缺标注提醒 → 填配比 → 组卷并排版 → 看核对结果 → 下载试卷 / 答案 / 细目表；`?demo=1` 用随包示例题库（虚构题目）组一份卷；`?file=` 打开本机题库时三份文件写在题库旁边 |
+| 本机页面 | 打开题库 → 看统计和缺标注提醒 → 填配比 → 组卷并排版 → 看核对结果 → 下载试卷 / 答案 / 细目表；`?demo=1` 用随包示例题库（虚构题目）组一份卷；这份内置示例不开通 Pro（不登录也行）就能看到完整的题库统计、选题和核对结果，下载三份文件和用自己的题库组卷需要 Pro；`?file=` 打开本机题库时三份文件写在题库旁边 |
 | DeepSeek Harness | 技能 `exampress`（调用随包命令行）、右侧栏标签页（在 .docx / .xlsx / .csv 题库上打开）、`/exampress` 指令（读题库统计） |
 
 配比文件示例：
@@ -78,7 +78,7 @@ ExamPress 把这些一次做完，并在写完后回读核对。
 | 部分 | 文件 |
 | --- | --- |
 | 核心 | `src/core/`：`bank-docx.ts`、`bank-table.ts`、`bank.ts`（读题库）、`select.ts`（选题和差额）、`paper.ts` + `ooxml.ts` + `paragraph.ts`（试卷和答案）、`report.ts` + `xlsx.ts`（细目表）、`verify.ts`（回读核对）、`tagging.ts`（补标注往返）、`demo.ts`（示例题库）、`xml.ts`、`zip.ts` |
-| 读写文件 | `src/work.ts`：读题库、写三份文件并回读、标注表、试用门禁 |
+| 读写文件 | `src/work.ts`：读题库、写三份文件并回读、标注表、Pro 门禁 |
 | 宿主入口 | `src/cli.ts`、`src/mcp.ts`、`src/server.ts` + `web/`、`packages/harness/`（DeepSeek Harness 插件） |
 | 账号、安装、发布 | `src/account.ts`、`src/install.ts`、`release.config.mjs`、`plugin.json`，全部来自云帆共享包 |
 | 测试 | `test/`：样例题库由 `test/samples.ts` 和 `src/core/demo.ts` 现场生成（虚构题目）；`test/platform/` 是真宿主、真模型用例 |
