@@ -1,0 +1,75 @@
+{
+  "name": "dsh-exam-paper-quiz-builder-exampress",
+  "version": "0.1.4",
+  "description": "Exam paper maker and quiz builder: pick questions from your own bank by topic and difficulty, lay them out as an A3 two-column Word paper with binding line and page numbers, plus answer page and blueprint table. Runs on your computer.",
+  "homepage": "https://zhiyuanv.com/exampress.html",
+  "author": "Zhiyuan Vision (北京智元视界科技有限公司)",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "试卷排版",
+    "题库组卷",
+    "组卷",
+    "出试卷",
+    "试卷模板",
+    "word试卷",
+    "exam paper maker",
+    "quiz builder",
+    "exam",
+    "exam paper",
+    "test paper",
+    "quiz",
+    "worksheet",
+    "teacher",
+    "question bank",
+    "word",
+    "docx",
+    "a3 layout",
+    "deepseek",
+    "mcp",
+    "exampress",
+    "试卷",
+    "出卷",
+    "答案页",
+    "双向细目表",
+    "组卷网"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.0-0 <1.0.0"
+  },
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "bin",
+    "web",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}
