@@ -6,6 +6,7 @@
   "displayNameMiniZh": "试卷排版·ExamPress",
   "description": "Exam paper maker and quiz builder: pick questions from your own bank by topic and difficulty, lay them out as an A3 two-column Word paper with binding line and page numbers, plus answer page and blueprint table. Runs on your computer.",
   "descriptionZh": "试卷排版与题库组卷：从自己的题库按知识点和难度选题，一键出试卷，排成 A3 双栏、带密封线和页码的 Word 试卷，并生成答案页和双向细目表；题库在本机读取，组卷排版不经过模型。",
+  "githubDescription": "Exam paper maker & quiz builder plugin for DeepSeek Harness, VS Code, Cursor & Claude Code. DeepSeek Harness 试卷排版与题库组卷插件：pick questions from your own bank, lay out an A3 two-column Word paper with answer page and blueprint table. Runs locally.",
   "capabilities": [
     "Pick questions from your own Word or Excel bank by topic, type and difficulty mix",
     "Check question counts and the total score, and say what is missing when the bank falls short",
