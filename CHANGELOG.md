@@ -2,24 +2,36 @@
 
 ## Unreleased
 
+## 0.1.10 (2026-12-21)
+
+- On a slow or dead network the page no longer waits for the account answer: its buttons work at once, instead of after up to 8 seconds.
+- Ordinary Word exam papers now work as question banks: automatic numbering, tight or bracketed question numbers, titles, instructions and score boxes that are not questions. On 200 public papers with a known question count, 191 now give exactly the right number (156 before).
+- Answers collected at the end of a paper ("1–5 BCADA", answer tables, several answers on one line) are matched to their questions; answers written inside the questions (in brackets, on blanks, underlined, in red or highlighted, ticked or bold options, "故选B" and "Key: B" lines, marking notes, small "答案 | B" tables, hidden or white text, "解：" lines) move to the answer page.
+- After composing, the paper and the answer page are opened again and compared. Questions whose answer may still be visible are listed first in the panel, the command line and the MCP result; so are questions for which no answer was found, because it may still be inside the question. Not every way of marking an answer is recognised: read the paper through before handing it out.
+- When questions are shown to a model, more kinds of contact details are masked (landline numbers, WeChat, QQ and more spellings).
+- Questions that share a passage stay together as one set.
+- Options are set four, two or one to a line by their real width, including formulas and pictures. Questions from different files get the same text size and alignment.
+- Generated Word files now follow the Office Open XML schema (one setting was out of order), and formulas from several MathType banks no longer share the same internal ids.
+- Composing is faster and meets tight rules more often. A topic rule such as "函数" also matches "二次函数的图象" when the bank has no topic with exactly that name.
+- Excel: sheets split by question type are all read, more header names are recognised (试题题干, 标准答案, 难易度, "选项 A"), 低/中/高 works as difficulty, and merged cells apply to every row.
+- Clearer messages for web pages saved as .docx, empty files and scanned papers. Long lists of identical notes are folded.
+- The panel shows the text of each picked question, disables buttons while it works, can be used from the keyboard, has readable warning colours in dark mode, and no longer mixes Chinese notes into the English interface.
+
 ## 0.1.9 (2026-12-21)
 
 - Recommendations: the panel offers other Yunfan tools at the same three moments as every Yunfan plugin: right after a task finishes, after a result has been on screen for a few seconds, and in the account panel's "More tools" list. One card at a time, dismissable with one click, never while you are typing or while a problem needs your attention.
 - The card's slot now docks to the bottom of the window so a counted recommendation was really on screen.
-
 
 ## 0.1.8 (2026-12-21)
 
 - VS Code: the card payment page opens beside the panel instead of over it, so paying no longer hides the panel (with two or more editor groups open it takes a tab as before).
 - Narrow panels: the refund confirmation and error messages are no longer cut off.
 
-
 ## 0.1.7 (2026-12-20)
 
 - Buying by card (outside mainland China): the card form starts loading as soon as the Pro window or the account panel appears, comes back into the panel by itself when it was slow to load, and is drawn dark in a dark panel.
 - VS Code: the card payment page opens in the editor's own browser tab (VS Code 1.109 or later) instead of sending you to the system browser.
 - An account that already has Pro is no longer handed an unpaid order.
-
 
 ## 0.1.6 (2026-12-17)
 
