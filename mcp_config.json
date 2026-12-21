@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "exam-paper-quiz-builder-exampress-mcp@0.1.6",
+        "exam-paper-quiz-builder-exampress-mcp@0.1.7",
         "mcp"
       ]
     }
