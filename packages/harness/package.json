@@ -1,6 +1,6 @@
 {
   "name": "dsh-exam-paper-quiz-builder-exampress",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Exam paper maker and quiz builder: pick questions from your own bank by topic and difficulty, lay them out as an A3 two-column Word paper with binding line and page numbers, plus answer page and blueprint table. Runs on your computer.",
   "homepage": "https://zhiyuanv.com/exampress.html",
   "repository": {
