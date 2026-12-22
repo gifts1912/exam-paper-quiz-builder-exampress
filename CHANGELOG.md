@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.11 (2026-12-22)
+
+- Free without counting uses: reading and tagging banks, selection, the blueprint preview and the checks are unlimited, and papers with up to 10 questions are written in full. Pro writes papers of any length; without it a longer paper still shows its complete selection and checks.
+- The upgrade window says what is free and what the step needs.
+- The payment window can switch between WeChat Pay and a bank card.
+
 ## 0.1.10 (2026-12-21)
 
 - On a slow or dead network the page no longer waits for the account answer: its buttons work at once, instead of after up to 8 seconds.

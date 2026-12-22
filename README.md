@@ -47,7 +47,7 @@ ExamPress 把这些一次做完，并在写完后回读核对。
 | --- | --- |
 | 命令行 | `exampress read 题库.docx [--questions] [--json]`；`exampress build 题库.docx --blueprint 配比.json --title "期中测试" [--subtitle 七年级数学] [--subject 数学] [--minutes 90] [--seal every\|first\|none] [--page-numbers column\|sheet] [--seed N] [--out-dir D] [--force] [--no-write] [--json]`（没满足配比时退出码 1，输入有误 2，需要 Pro 3）；`exampress tag-prepare 题库.docx [--offset N] [--all]`、`exampress tag-apply 题库.docx --tags 标注.json`；`exampress demo` 写出示例题库和配比 |
 | MCP 工具 | `exampress_read_bank`（默认不回题干）、`exampress_build_paper`、`exampress_prepare_tags`、`exampress_apply_tags`、`exampress_open_page` |
-| 本机页面 | 打开题库 → 看统计和缺标注提醒 → 填配比 → 组卷并排版 → 看核对结果 → 下载试卷 / 答案 / 细目表；`?demo=1` 用随包示例题库（虚构题目）组一份卷；没有 Pro 时可以免费用 5 份自己的题库，无需登录（同一份题库两小时内读题、补标注、组几份卷都算同一次，内置示例不计次），用完后处理新题库需要 Pro（¥19.9 终身买断，海外 $5，7 天无理由退款）；那时内置示例仍能看到完整的题库统计、选题和核对结果，只是不能下载文件；`?file=` 打开本机题库时三份文件写在题库旁边 |
+| 本机页面 | 打开题库 → 看统计和缺标注提醒 → 填配比 → 组卷并排版 → 看核对结果 → 下载试卷 / 答案 / 细目表；`?demo=1` 用随包示例题库（虚构题目）组一份卷；没有 Pro 时，读题库、补标注、选题、细目表预览和核对不限次，无需登录；10 道题以内的卷子三份文件完整写出，内置示例全程免费（下载也免费）；超过 10 道题的卷子写出文件需要 Pro（¥19.9 终身买断，海外 $5，7 天无理由退款），这时选题和核对结果照常给出，开通后写出的就是这一份；`?file=` 打开本机题库时三份文件写在题库旁边 |
 | DeepSeek Harness | 技能 `exampress`（调用随包命令行）、右侧栏标签页（在 .docx / .xlsx / .csv 题库上打开）、`/exampress` 指令（读题库统计） |
 
 配比文件示例：
