@@ -12,3 +12,5 @@
 安装：`dsh plugin --profile desktop add dsh-exam-paper-quiz-builder-exampress`（Web 版用 `--profile web`），然后重启 DeepSeek Harness。
 
 主页：https://zhiyuanv.com/exampress.html
+
+点右侧栏的“+”，再点 **ExamPress** 卡片，不用先打开文件就能进来。

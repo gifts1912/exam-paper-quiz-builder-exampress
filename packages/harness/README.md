@@ -12,3 +12,5 @@ Compose exam papers from your own question bank inside DeepSeek Harness.
 Install: `dsh plugin --profile desktop add dsh-exam-paper-quiz-builder-exampress` (or `--profile web`), then restart DeepSeek Harness.
 
 Homepage: https://zhiyuanv.com/exampress.html
+
+To open it without a file, click “+” in the right sidebar and pick the **ExamPress** card.
