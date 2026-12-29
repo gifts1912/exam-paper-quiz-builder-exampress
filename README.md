@@ -2,6 +2,8 @@
 
 Exam paper maker and quiz builder: pick questions from your own bank by topic and difficulty, lay them out as an A3 two-column Word paper with binding line and page numbers, plus answer page and blueprint table. Runs on your computer.
 
+![ExamPress Live UI Demo](https://www.zhiyuanv.com/gifs/demo-exampress-en.gif)
+
 ## Features
 
 - Pick questions from your own Word or Excel bank by topic, type and difficulty mix
@@ -173,3 +175,6 @@ Free and paid DeepSeek Harness / VS Code / Cursor / Claude Code plugins from the
 
 </details>
 <!-- related-plugins:end -->
+
+
+![试卷排版·ExamPress 真实界面演示](https://www.zhiyuanv.com/gifs/demo-exampress-zh.gif)
